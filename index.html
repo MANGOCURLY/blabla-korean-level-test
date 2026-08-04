@@ -265,10 +265,21 @@
    ⚙️  CONFIG — 여기만 수정하면 됩니다
    ================================================================ */
 const CFG = {
-  lien_hangeul : "#",
-  lien_classes : "#",
-  lien_1on1    : "#",
   gas_url      : 'https://script.google.com/macros/s/AKfycby_MbSblFSqDDlsnPIIX2Pqliqe3Hnvo-Yb7OkOCLU0PTE8KLaBZ2vUu_9kdBCjj8kE1g/exec',
+};
+
+/* 언어별 외부 링크 (한글 수업 / 무료 1:1 수업 / 수업 보기) */
+const LINKS = {
+  fr: {
+    hangeul: 'https://www.blablakorea.fr/cours-collectifs',
+    on1:     'https://www.blablakorea.fr/nos-cours-de-coren',
+    classes: 'https://www.blablakorea.fr/nos-cours-de-coren',
+  },
+  en: {
+    hangeul: 'https://en.blablakorea.fr/cours-collectifs',
+    on1:     'https://en.blablakorea.fr/nos-cours-de-coren/',
+    classes: 'https://en.blablakorea.fr/professeur-coreen',
+  },
 };
 /* ================================================================ */
 
@@ -562,12 +573,13 @@ const UI = {
       title: "Tu pars de zéro ?<br>C'est le meilleur point de départ !",
       box: "Je te conseille de débuter avec l'alphabet coréen afin que tu puisses lire et écrire et ainsi t'améliorer beaucoup plus rapidement. Et ne t'inquiète pas, le hangeul (한글) s'apprend en un jour !",
       btn: 'Découvrir le Hangeul Starter →',
+      btn2: '💬 Séance découverte 1:1',
     },
     endB: {
       text: "Tes résultats arriveront d'ici 24 heures avec une proposition de parcours personnalisé. 🇰🇷",
       box: "En attendant, découvre nos cours ici 👇",
       btn1: 'Voir les cours →',
-      btn2: '💬 Cours 1:1 gratuit',
+      btn2: '💬 Séance découverte 1:1',
     },
     sending: 'Envoi en cours…',
     footer: '© 2026 Jonghyuk Lee · <a href="https://blablakorea.com" target="_blank">blablakorea.com</a><br>Tous droits réservés.',
@@ -597,12 +609,13 @@ const UI = {
       title: "Starting from zero?<br>That's the best place to start!",
       box: "I'd recommend starting with the Korean alphabet so you can read and write, which will help you improve much faster. And don't worry, hangeul (한글) can be learned in a day!",
       btn: 'Discover the Hangeul Starter →',
+      btn2: '💬 Free 1:1 Session',
     },
     endB: {
       text: "Your results will arrive within 24 hours along with a personalized learning path. 🇰🇷",
       box: "In the meantime, check out our classes here 👇",
       btn1: 'See classes →',
-      btn2: '💬 Free 1:1 class',
+      btn2: '💬 Free 1:1 Session',
     },
     sending: 'Sending…',
     footer: '© 2026 Jonghyuk Lee · <a href="https://blablakorea.com" target="_blank">blablakorea.com</a><br>All rights reserved.',
@@ -766,13 +779,17 @@ function qHTML() {
 /* ── Ending A ── */
 function endAHTML() {
   const t = UI[ST.lang].endA;
+  const L = LINKS[ST.lang];
   return `<div class="ending">
     <div class="end-icon">🎉</div>
     <h2 class="end-title">${t.title}</h2>
     <div class="end-box">
       ${t.box}
     </div>
-    <a class="btn-cta" href="${CFG.lien_hangeul}">${t.btn}</a>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+      <a class="btn-cta" href="${L.hangeul}">${t.btn}</a>
+      <a class="btn-cta-ghost" href="${L.on1}">${t.btn2}</a>
+    </div>
   </div>`;
 }
 
@@ -780,6 +797,7 @@ function endAHTML() {
 function endBHTML() {
   const nom = ST.ans['nom'] || '';
   const t = UI[ST.lang].endB;
+  const L = LINKS[ST.lang];
   return `<div class="ending">
     <h2 class="end-title">잘했어요${nom ? ', ' + nom : ''} ! 🎉</h2>
     <p class="end-text">
@@ -789,8 +807,8 @@ function endBHTML() {
       ${t.box}
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
-      <a class="btn-cta" href="${CFG.lien_classes}">${t.btn1}</a>
-      <a class="btn-cta-ghost" href="${CFG.lien_1on1}">${t.btn2}</a>
+      <a class="btn-cta" href="${L.classes}">${t.btn1}</a>
+      <a class="btn-cta-ghost" href="${L.on1}">${t.btn2}</a>
     </div>
   </div>`;
 }
